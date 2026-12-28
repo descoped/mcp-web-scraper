@@ -5,6 +5,10 @@ on:
     tags:
       - 'v*.*.*'
 
+# To create the GitHub release, and the comment after a failure.
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -66,31 +70,21 @@ jobs:
           platforms: linux/amd64,linux/arm64
 
       - name: Create GitHub Release
-        uses: actions/create-release@v1
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          release_name: Release ${{ steps.version.outputs.tag }}
-          body: |
-            ## MCP Web Scraper ${{ steps.version.outputs.tag }}
-            
-            ### Docker Image
-            ```bash
-            docker pull descoped/mcp-web-scraper:${{ steps.version.outputs.tag }}
-            ```
-            
-            ### Available Tags
-            - `descoped/mcp-web-scraper:latest`
-            - `descoped/mcp-web-scraper:${{ steps.version.outputs.tag }}`
-            - `descoped/mcp-web-scraper:${{ steps.version.outputs.version }}`
-            - `descoped/mcp-web-scraper:${{ steps.version.outputs.major }}`
-            - `descoped/mcp-web-scraper:${{ steps.version.outputs.minor }}`
-            
-            ### Changes
-            See [CHANGELOG.md](CHANGELOG.md) for detailed changes.
-          draft: false
-          prerelease: false
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          IMAGE: descoped/mcp-web-scraper
+        run: |
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          ## MCP Web Scraper $TAG
+
+          ### Docker image
+
+          \`\`\`bash
+          docker pull $IMAGE:$TAG
+          \`\`\`
+          EOF
+          gh release create "$TAG" --verify-tag --title "Release $TAG" --notes-file "$RUNNER_TEMP/notes.md" --generate-notes
 
       - name: Notify on failure
         if: failure()
