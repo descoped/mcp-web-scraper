@@ -4,7 +4,7 @@
  */
 
 import {Page} from 'playwright';
-import {ContentQuality, DetectionContext, DetectionPattern, DetectionTier, ExtractionResult} from '../types';
+import {ContentQuality, DetectionContext, DetectionPattern, DetectionTier, ExtractionResult} from '../types.js';
 
 export class UniversalDetector {
     private readonly structuredDataPatterns: DetectionPattern[] = [

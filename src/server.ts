@@ -88,7 +88,6 @@ export class PlaywrightMCPServer implements IPlaywrightMCPServer {
     public readonly browserPool: IBrowserPool;
     public readonly toolRegistry: IToolRegistry;
 
-    private readonly server: Server;
     private readonly connectionManager: IConnectionManager;
     private readonly consentHandler: ConsentHandler;
     private readonly streamingManager: StreamingManager;
@@ -193,27 +192,11 @@ export class PlaywrightMCPServer implements IPlaywrightMCPServer {
 
         this.rateLimitingManager = new RateLimitingManager(rateLimiter, this.monitor.logger);
 
-        // Initialize MCP server
-        this.server = new Server(
-            {
-                name: this.config.name,
-                version: this.config.version,
-            },
-            {
-                capabilities: {
-                    tools: {
-                        listChanged: true
-                    },
-                },
-            }
-        );
-
         // Initialize Express app
         this.app = express();
 
         // Setup everything
         this.setupTools();
-        this.setupMCPHandlers();
         this.setupProgressNotifications();
         this.setupHttpServer();
         this.setupSignalHandlers();
@@ -274,11 +257,32 @@ export class PlaywrightMCPServer implements IPlaywrightMCPServer {
     }
 
     /**
+   * Create the MCP server of one connection: a Server serves only one transport at a time
+   */
+    private createMCPServer(): Server {
+        const server = new Server(
+            {
+                name: this.config.name,
+                version: this.config.version,
+            },
+            {
+                capabilities: {
+                    tools: {
+                        listChanged: true
+                    },
+                },
+            }
+        );
+        this.setupMCPHandlers(server);
+        return server;
+    }
+
+    /**
    * Setup MCP protocol handlers
    */
-    private setupMCPHandlers(): void {
+    private setupMCPHandlers(server: Server): void {
     // Initialize request handler
-        this.server.setRequestHandler(InitializeRequestSchema, async (request) => {
+        server.setRequestHandler(InitializeRequestSchema, async (request) => {
             const {clientInfo} = request.params;
 
             console.log(`MCP initialization from client: ${clientInfo?.name || 'unknown'} v${clientInfo?.version || 'unknown'}`);
@@ -298,7 +302,7 @@ export class PlaywrightMCPServer implements IPlaywrightMCPServer {
         });
 
         // List tools handler
-        this.server.setRequestHandler(ListToolsRequestSchema, async () => {
+        server.setRequestHandler(ListToolsRequestSchema, async () => {
             const tools = this.toolRegistry.getAllTools();
 
             return {
@@ -311,7 +315,7 @@ export class PlaywrightMCPServer implements IPlaywrightMCPServer {
         });
 
         // Call tool handler
-        this.server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
+        server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
             const {name, arguments: args} = request.params;
 
             // Extract progress token and streaming preference if client requested
@@ -411,29 +415,31 @@ export class PlaywrightMCPServer implements IPlaywrightMCPServer {
         setupMonitoringEndpoints(this.app, this.monitor);
 
         // MCP SSE endpoint - proper per-connection handling
-        this.app.get('/mcp', (req, res) => {
+        this.app.get('/mcp', async (req, res) => {
             console.log('New MCP connection request');
 
             try {
                 // Create transport for this specific connection
                 const transport = new SSEServerTransport('/mcp', res);
+                const server = this.createMCPServer();
 
                 // Create connection wrapper for lifecycle management
-                const connection = this.connectionManager.createConnection(transport, this.server);
-
-                // Connect server to transport
-                this.server.connect(transport);
+                const connection = this.connectionManager.createConnection(transport, server);
 
                 // Handle connection cleanup
                 req.on('close', () => {
                     console.log(`Client disconnected: ${connection.id}`);
                     this.connectionManager.removeConnection(connection.id);
+                    server.close().catch(error => console.error(`Error closing MCP server: ${connection.id}`, error));
                 });
 
                 req.on('error', (error) => {
                     console.error(`Connection error: ${connection.id}`, error);
                     this.connectionManager.removeConnection(connection.id);
                 });
+
+                // Connect server to transport
+                await server.connect(transport);
 
                 console.log(`MCP connection established: ${connection.id}`);
             } catch (error) {

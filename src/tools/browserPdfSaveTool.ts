@@ -3,7 +3,7 @@
  * Provides comprehensive PDF generation capabilities
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserPdfSaveArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserPdfSaveArgsSchema} from '@/types/index.js';
@@ -13,7 +13,7 @@ import * as path from 'path';
 export class BrowserPdfSaveTool extends BaseTool {
     public readonly name = 'browser_pdf_save';
     public readonly description = 'Generate PDF documents from web pages with comprehensive formatting options';
-    public readonly inputSchema = zodToJsonSchema(BrowserPdfSaveArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserPdfSaveArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserPdfSaveArgs>(args, BrowserPdfSaveArgsSchema);

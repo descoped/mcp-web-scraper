@@ -4,15 +4,15 @@
  */
 
 import {Page} from 'playwright';
-import {UniversalDetector} from './universalDetector';
-import {SiteRulesLoader} from '../rules/siteRulesLoader';
-import {ContentProcessingRule, ExtractedContent, SiteRule} from '../rules/types';
-import {ExtractionResult} from '../types';
-import {EnhancedQualityAnalyzer} from '../quality/enhancedQualityAnalyzer';
-import {RuleEffectivenessTracker} from '../analytics/ruleEffectivenessTracker';
-import {ExtractionCache} from '../caching/extractionCache';
-import {ContentValidator} from './contentValidator';
-import {DETECTOR_CONFIG} from './detectorConfig';
+import {UniversalDetector} from './universalDetector.js';
+import {SiteRulesLoader} from '../rules/siteRulesLoader.js';
+import {ContentProcessingRule, ExtractedContent, SiteRule} from '../rules/types.js';
+import {ExtractionResult} from '../types.js';
+import {EnhancedQualityAnalyzer} from '../quality/enhancedQualityAnalyzer.js';
+import {RuleEffectivenessTracker} from '../analytics/ruleEffectivenessTracker.js';
+import {ExtractionCache} from '../caching/extractionCache.js';
+import {ContentValidator} from './contentValidator.js';
+import {DETECTOR_CONFIG} from './detectorConfig.js';
 
 export class HybridDetector {
     private universalDetector: UniversalDetector;

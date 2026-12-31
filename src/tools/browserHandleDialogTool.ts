@@ -3,7 +3,7 @@
  * Provides comprehensive dialog handling capabilities
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserHandleDialogArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserHandleDialogArgsSchema} from '@/types/index.js';
@@ -18,7 +18,7 @@ interface DialogInfo {
 export class BrowserHandleDialogTool extends BaseTool {
     public readonly name = 'browser_handle_dialog';
     public readonly description = 'Handle JavaScript dialogs (alert, confirm, prompt)';
-    public readonly inputSchema = zodToJsonSchema(BrowserHandleDialogArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserHandleDialogArgsSchema);
 
     private dialogQueue: Map<string, DialogInfo[]> = new Map();
 

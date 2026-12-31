@@ -36,7 +36,7 @@ export class GetPageStateTool extends BaseNavigationTool {
 
             if (args.mode === 'snapshot') {
                 // Snapshot Mode: Get accessibility tree and interactive elements
-                const accessibilityTree = await page.accessibility.snapshot();
+                const accessibilityTree = await page.ariaSnapshotJSON();
 
                 // Get all interactive elements
                 const interactiveElements = await page.evaluate(() => {

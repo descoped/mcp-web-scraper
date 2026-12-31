@@ -3,7 +3,7 @@
  * Provides viewport size adjustment and responsive testing capabilities
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserResizeArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserResizeArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {BrowserResizeArgsSchema} from '@/types/index.js';
 export class BrowserResizeTool extends BaseTool {
     public readonly name = 'browser_resize';
     public readonly description = 'Resize browser viewport for responsive testing and layout validation';
-    public readonly inputSchema = zodToJsonSchema(BrowserResizeArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserResizeArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserResizeArgs>(args, BrowserResizeArgsSchema);

@@ -3,7 +3,7 @@
  * Provides direct navigation capabilities with session management
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserNavigateArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserNavigateArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {BrowserNavigateArgsSchema} from '@/types/index.js';
 export class BrowserNavigateTool extends BaseTool {
     public readonly name = 'browser_navigate';
     public readonly description = 'Navigate to a specific URL in a browser session';
-    public readonly inputSchema = zodToJsonSchema(BrowserNavigateArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserNavigateArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserNavigateArgs>(args, BrowserNavigateArgsSchema);

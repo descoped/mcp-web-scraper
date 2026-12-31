@@ -3,7 +3,7 @@
  * Provides detailed consent handling and verification
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import type {Browser, BrowserContext, Page} from 'playwright';
 import {BaseTool} from '@/core/toolRegistry.js';
 import {ConsentHandler} from '@/core/consentHandler.js';
@@ -13,7 +13,7 @@ import {ConsentArgsSchema, DEFAULT_BROWSER_CONTEXT as DefaultContext} from '@/ty
 export class ConsentTool extends BaseTool {
     public readonly name = 'handle_cookie_consent';
     public readonly description = 'Handle cookie consent dialogs on a webpage with multi-language support (30+ languages)';
-    public readonly inputSchema = zodToJsonSchema(ConsentArgsSchema);
+    public readonly inputSchema = toInputSchema(ConsentArgsSchema);
 
     private readonly consentHandler = new ConsentHandler();
 

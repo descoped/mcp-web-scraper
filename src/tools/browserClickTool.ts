@@ -3,7 +3,7 @@
  * Provides comprehensive clicking capabilities with validation
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserClickArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserClickArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {BrowserClickArgsSchema} from '@/types/index.js';
 export class BrowserClickTool extends BaseTool {
     public readonly name = 'browser_click';
     public readonly description = 'Click on web elements using CSS selectors or coordinates';
-    public readonly inputSchema = zodToJsonSchema(BrowserClickArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserClickArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserClickArgs>(args, BrowserClickArgsSchema);

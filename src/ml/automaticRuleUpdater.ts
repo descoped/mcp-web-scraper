@@ -3,11 +3,11 @@
  * Monitors site changes and automatically updates extraction rules
  */
 
-import {type DOMAnalysisResult, DOMPatternAnalyzer} from './domPatternAnalyzer';
-import {RuleOptimizationEngine} from './ruleOptimizationEngine';
-import {ABTestFramework} from './abTestFramework';
-import {RuleEffectivenessTracker} from '../content/analytics/ruleEffectivenessTracker';
-import type {SiteRule} from '../content/rules/types';
+import {type DOMAnalysisResult, DOMPatternAnalyzer} from './domPatternAnalyzer.js';
+import {RuleOptimizationEngine} from './ruleOptimizationEngine.js';
+import {ABTestFramework} from './abTestFramework.js';
+import {RuleEffectivenessTracker} from '../content/analytics/ruleEffectivenessTracker.js';
+import type {SiteRule} from '../content/rules/types.js';
 import type {Page} from 'playwright';
 
 export interface SiteChangeDetection {

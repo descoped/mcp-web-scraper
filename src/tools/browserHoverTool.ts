@@ -3,7 +3,7 @@
  * Provides hover capabilities for revealing hidden elements or tooltips
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserHoverArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserHoverArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {BrowserHoverArgsSchema} from '@/types/index.js';
 export class BrowserHoverTool extends BaseTool {
     public readonly name = 'browser_hover';
     public readonly description = 'Hover over web elements to trigger hover effects and reveal hidden content';
-    public readonly inputSchema = zodToJsonSchema(BrowserHoverArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserHoverArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserHoverArgs>(args, BrowserHoverArgsSchema);

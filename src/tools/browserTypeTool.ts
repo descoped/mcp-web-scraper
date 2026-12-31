@@ -3,7 +3,7 @@
  * Provides text input capabilities with clear and delay options
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserTypeArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserTypeArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {BrowserTypeArgsSchema} from '@/types/index.js';
 export class BrowserTypeTool extends BaseTool {
     public readonly name = 'browser_type';
     public readonly description = 'Type text into input fields or editable elements';
-    public readonly inputSchema = zodToJsonSchema(BrowserTypeArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserTypeArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserTypeArgs>(args, BrowserTypeArgsSchema);

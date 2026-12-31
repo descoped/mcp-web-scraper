@@ -3,7 +3,7 @@
  * Provides comprehensive tab management capabilities
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {TabManageArgs, ToolContext, ToolResult} from '@/types/index.js';
 import {TabManageArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {TabManageArgsSchema} from '@/types/index.js';
 export class ManageTabsTool extends BaseTool {
     public readonly name = 'manage_tabs';
     public readonly description = 'Manage browser tabs: list, create new tabs, switch between tabs, or close tabs';
-    public readonly inputSchema = zodToJsonSchema(TabManageArgsSchema);
+    public readonly inputSchema = toInputSchema(TabManageArgsSchema);
 
     async execute(args: Record<string, unknown>, context: ToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<TabManageArgs>(args, TabManageArgsSchema);

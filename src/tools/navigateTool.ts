@@ -2,7 +2,7 @@
  * Navigate tool - Navigate to URL with optional cookie consent handling
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {NavigateArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {NavigateArgsSchema} from '@/types/index.js';
@@ -10,7 +10,7 @@ import {NavigateArgsSchema} from '@/types/index.js';
 export class NavigateTool extends BaseTool {
     public readonly name = 'navigate';
     public readonly description = 'Navigate to a URL in a browser session with automatic cookie consent handling';
-    public readonly inputSchema = zodToJsonSchema(NavigateArgsSchema);
+    public readonly inputSchema = toInputSchema(NavigateArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<NavigateArgs>(args, NavigateArgsSchema);

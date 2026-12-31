@@ -3,7 +3,7 @@
  * Provides keyboard input simulation including special keys and modifiers
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserPressKeyArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserPressKeyArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {BrowserPressKeyArgsSchema} from '@/types/index.js';
 export class BrowserPressKeyTool extends BaseTool {
     public readonly name = 'browser_press_key';
     public readonly description = 'Press keyboard keys including special keys and key combinations';
-    public readonly inputSchema = zodToJsonSchema(BrowserPressKeyArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserPressKeyArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserPressKeyArgs>(args, BrowserPressKeyArgsSchema);

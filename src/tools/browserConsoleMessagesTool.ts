@@ -3,7 +3,7 @@
  * Provides comprehensive console monitoring and analysis
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserConsoleMessagesArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserConsoleMessagesArgsSchema} from '@/types/index.js';
@@ -27,7 +27,7 @@ const consoleStorage = new Map<string, ConsoleMessage[]>();
 export class BrowserConsoleMessagesTool extends BaseTool {
     public readonly name = 'browser_console_messages';
     public readonly description = 'Monitor and access browser console messages for debugging and error tracking';
-    public readonly inputSchema = zodToJsonSchema(BrowserConsoleMessagesArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserConsoleMessagesArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserConsoleMessagesArgs>(args, BrowserConsoleMessagesArgsSchema);

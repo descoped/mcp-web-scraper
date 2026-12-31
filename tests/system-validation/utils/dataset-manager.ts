@@ -4,7 +4,7 @@
  */
 
 import {promises as fs} from 'fs';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import type {
     CollectionResult,
     DatasetStatus,

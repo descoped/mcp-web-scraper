@@ -3,7 +3,7 @@
  * Provides comprehensive history navigation capabilities
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {HistoryNavigateArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {HistoryNavigateArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {HistoryNavigateArgsSchema} from '@/types/index.js';
 export class NavigateHistoryTool extends BaseTool {
     public readonly name = 'navigate_history';
     public readonly description = 'Navigate browser history: go back or forward in browser history';
-    public readonly inputSchema = zodToJsonSchema(HistoryNavigateArgsSchema);
+    public readonly inputSchema = toInputSchema(HistoryNavigateArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<HistoryNavigateArgs>(args, HistoryNavigateArgsSchema);

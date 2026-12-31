@@ -3,7 +3,7 @@
  * Provides comprehensive network activity monitoring capabilities
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {NavigationToolContext, NetworkMonitorArgs, PageSession, ToolResult} from '@/types/index.js';
 import {NetworkMonitorArgsSchema} from '@/types/index.js';
@@ -26,7 +26,7 @@ const networkStorage = new Map<string, NetworkRequest[]>();
 export class MonitorNetworkTool extends BaseTool {
     public readonly name = 'monitor_network';
     public readonly description = 'Monitor network requests and responses for a browser session';
-    public readonly inputSchema = zodToJsonSchema(NetworkMonitorArgsSchema);
+    public readonly inputSchema = toInputSchema(NetworkMonitorArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<NetworkMonitorArgs>(args, NetworkMonitorArgsSchema);

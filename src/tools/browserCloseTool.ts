@@ -3,7 +3,7 @@
  * Provides page closing capabilities with cleanup
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserCloseArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserCloseArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {BrowserCloseArgsSchema} from '@/types/index.js';
 export class BrowserCloseTool extends BaseTool {
     public readonly name = 'browser_close';
     public readonly description = 'Close browser pages and clean up sessions';
-    public readonly inputSchema = zodToJsonSchema(BrowserCloseArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserCloseArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserCloseArgs>(args, BrowserCloseArgsSchema);

@@ -13,9 +13,7 @@ const mockPage = {
     close: vi.fn(() => Promise.resolve()),
     title: vi.fn(() => Promise.resolve('Test Page')),
     url: vi.fn(() => 'https://example.com'),
-    accessibility: {
-        snapshot: vi.fn(() => Promise.resolve({role: 'document', name: 'Test Page'}))
-    },
+    ariaSnapshotJSON: vi.fn(() => Promise.resolve([{role: 'document', name: 'Test Page'}])),
     isClosed: vi.fn(() => false)
 };
 
@@ -171,7 +169,7 @@ describe('PageManager', () => {
             expect(snapshot.title).toBe('Test Page');
             expect(snapshot.url).toBe('https://example.com');
             expect(snapshot.accessibility).toBeDefined();
-            expect(mockPage.accessibility.snapshot).toHaveBeenCalled();
+            expect(mockPage.ariaSnapshotJSON).toHaveBeenCalled();
         });
 
         it('should throw error for non-existent session snapshot', async () => {

@@ -3,7 +3,7 @@
  * Provides browser installation and management capabilities
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserInstallArgs, ToolContext, ToolResult} from '@/types/index.js';
 import {BrowserInstallArgsSchema} from '@/types/index.js';
@@ -17,7 +17,7 @@ const execAsync = promisify(exec);
 export class BrowserInstallTool extends BaseTool {
     public readonly name = 'browser_install';
     public readonly description = 'Install and manage browser installations for testing';
-    public readonly inputSchema = zodToJsonSchema(BrowserInstallArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserInstallArgsSchema);
 
     async execute(args: Record<string, unknown>, _context: ToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserInstallArgs>(args, BrowserInstallArgsSchema);

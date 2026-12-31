@@ -376,7 +376,7 @@ groups:
 
 ```dockerfile
 # Dockerfile security enhancements
-FROM node:18-alpine AS production
+FROM node:26-alpine AS production
 RUN addgroup -g 1001 -S playwright && \
     adduser -S playwright -u 1001
 
@@ -684,7 +684,7 @@ MCP Web Scraper Architecture
 
 ### **System Requirements**
 
-- Node.js 18+
+- Node.js 26+
 - 3GB RAM (recommended)
 - 1.5 CPU cores
 - Docker support (optional)

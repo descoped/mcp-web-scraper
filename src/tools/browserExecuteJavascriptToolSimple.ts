@@ -2,7 +2,7 @@
  * Browser execute javascript tool (Simplified version)
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserExecuteJavascriptArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserExecuteJavascriptArgsSchema} from '@/types/index.js';
@@ -10,7 +10,7 @@ import {BrowserExecuteJavascriptArgsSchema} from '@/types/index.js';
 export class BrowserExecuteJavascriptTool extends BaseTool {
     public readonly name = 'browser_execute_javascript';
     public readonly description = 'Execute custom JavaScript code in browser context with safety checks';
-    public readonly inputSchema = zodToJsonSchema(BrowserExecuteJavascriptArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserExecuteJavascriptArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserExecuteJavascriptArgs>(args, BrowserExecuteJavascriptArgsSchema);

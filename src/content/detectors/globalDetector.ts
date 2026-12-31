@@ -4,11 +4,11 @@
  */
 
 import type {Page} from 'playwright';
-import {HybridDetector} from './hybridDetector';
-import {type ExtractedContent, type ExtractionMetadata} from '../rules/types';
-import {internationalRulesLoader, type InternationalSiteRule} from '../rules/internationalRulesLoader';
-import {UniversalDetector} from './universalDetector';
-import type {EnhancedContentQuality} from '../quality/enhancedQualityAnalyzer';
+import {HybridDetector} from './hybridDetector.js';
+import {type ExtractedContent, type ExtractionMetadata} from '../rules/types.js';
+import {internationalRulesLoader, type InternationalSiteRule} from '../rules/internationalRulesLoader.js';
+import {UniversalDetector} from './universalDetector.js';
+import type {EnhancedContentQuality} from '../quality/enhancedQualityAnalyzer.js';
 
 export interface GlobalDetectionResult {
     data: ExtractedContent;

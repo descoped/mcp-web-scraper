@@ -114,7 +114,7 @@ export class PageManager {
         }
 
         // Get accessibility snapshot for reliable element identification
-        const snapshot = await session.page.accessibility.snapshot();
+        const snapshot = await session.page.ariaSnapshotJSON();
 
         // Get additional page information
         const title = await session.page.title();

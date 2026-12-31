@@ -3,9 +3,9 @@
  * Replaces scattered validation conditions across detector classes
  */
 
-import type {ExtractedContent} from '../rules/types';
-import type {EnhancedContentQuality} from '../quality/enhancedQualityAnalyzer';
-import {DETECTOR_CONFIG} from './detectorConfig';
+import type {ExtractedContent} from '../rules/types.js';
+import type {EnhancedContentQuality} from '../quality/enhancedQualityAnalyzer.js';
+import {DETECTOR_CONFIG} from './detectorConfig.js';
 
 export interface ValidationResult {
     isValid: boolean;
