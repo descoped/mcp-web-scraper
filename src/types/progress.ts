@@ -62,7 +62,7 @@ export const BaseProgressEventSchema = z.object({
     progress: z.number().min(0).max(100).optional(),
 
     // Additional context data
-    metadata: z.record(z.unknown()).optional()
+    metadata: z.record(z.string(), z.unknown()).optional()
 });
 
 /**
@@ -92,7 +92,7 @@ export const StageProgressEventSchema = BaseProgressEventSchema.extend({
     progress: z.number().min(0).max(100),
 
     // Stage-specific progress details
-    progressDetails: z.record(z.unknown()).optional()
+    progressDetails: z.record(z.string(), z.unknown()).optional()
 });
 
 /**
@@ -108,7 +108,7 @@ export const StageCompletedEventSchema = BaseProgressEventSchema.extend({
     // Stage results
     stageResults: z.object({
         success: z.boolean(),
-        data: z.record(z.unknown()).optional(),
+        data: z.record(z.string(), z.unknown()).optional(),
         warnings: z.array(z.string()).optional()
     })
 });
@@ -125,7 +125,7 @@ export const OperationCompletedEventSchema = BaseProgressEventSchema.extend({
     totalDuration: z.number().positive(),
 
     // Final operation results
-    finalResults: z.record(z.unknown())
+    finalResults: z.record(z.string(), z.unknown())
 });
 
 /**
@@ -139,7 +139,7 @@ export const OperationFailedEventSchema = BaseProgressEventSchema.extend({
     error: z.object({
         code: z.string(),
         message: z.string(),
-        details: z.record(z.unknown()).optional(),
+        details: z.record(z.string(), z.unknown()).optional(),
         stage: z.nativeEnum(ProgressStage)
     })
 });

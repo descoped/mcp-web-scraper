@@ -54,7 +54,7 @@ export const BaseStreamingEventSchema = z.object({
     message: z.string(),
 
     // Additional context data
-    metadata: z.record(z.unknown()).optional()
+    metadata: z.record(z.string(), z.unknown()).optional()
 });
 
 /**
@@ -159,7 +159,7 @@ export const StreamErrorEventSchema = BaseStreamingEventSchema.extend({
         message: z.string(),
         stage: z.string(),
         recoverableAction: z.string().optional(),
-        partialData: z.record(z.unknown()).optional()
+        partialData: z.record(z.string(), z.unknown()).optional()
     })
 });
 

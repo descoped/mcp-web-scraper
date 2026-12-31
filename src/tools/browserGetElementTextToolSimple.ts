@@ -2,7 +2,7 @@
  * Browser get element text tool (Simplified version)
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserGetElementTextArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserGetElementTextArgsSchema} from '@/types/index.js';
@@ -10,7 +10,7 @@ import {BrowserGetElementTextArgsSchema} from '@/types/index.js';
 export class BrowserGetElementTextTool extends BaseTool {
     public readonly name = 'browser_get_element_text';
     public readonly description = 'Extract and analyze text content from specific page elements';
-    public readonly inputSchema = zodToJsonSchema(BrowserGetElementTextArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserGetElementTextArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserGetElementTextArgs>(args, BrowserGetElementTextArgsSchema);

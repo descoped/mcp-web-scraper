@@ -3,7 +3,7 @@
  * Provides automated test generation capabilities based on user interactions
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserGenerateTestArgs, NavigationToolContext, PageSession, ToolResult} from '@/types/index.js';
 import {BrowserGenerateTestArgsSchema} from '@/types/index.js';
@@ -50,7 +50,7 @@ interface SessionInfo {
 export class BrowserGenerateTestTool extends BaseTool {
     public readonly name = 'browser_generate_playwright_test';
     public readonly description = 'Generate Playwright test scripts based on recorded browser interactions';
-    public readonly inputSchema = zodToJsonSchema(BrowserGenerateTestArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserGenerateTestArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserGenerateTestArgs>(args, BrowserGenerateTestArgsSchema);

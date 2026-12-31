@@ -2,7 +2,7 @@
  * Browser describe element tool (Simplified version)
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserDescribeElementArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserDescribeElementArgsSchema} from '@/types/index.js';
@@ -49,7 +49,7 @@ interface ElementDescription {
 export class BrowserDescribeElementTool extends BaseTool {
     public readonly name = 'browser_describe_element';
     public readonly description = 'Generate comprehensive description of a page element';
-    public readonly inputSchema = zodToJsonSchema(BrowserDescribeElementArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserDescribeElementArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserDescribeElementArgs>(args, BrowserDescribeElementArgsSchema);

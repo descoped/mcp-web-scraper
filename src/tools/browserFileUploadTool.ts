@@ -3,7 +3,7 @@
  * Provides file upload capabilities with validation
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserFileUploadArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserFileUploadArgsSchema} from '@/types/index.js';
@@ -13,7 +13,7 @@ import * as path from 'path';
 export class BrowserFileUploadTool extends BaseTool {
     public readonly name = 'browser_file_upload';
     public readonly description = 'Upload files to file input elements';
-    public readonly inputSchema = zodToJsonSchema(BrowserFileUploadArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserFileUploadArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserFileUploadArgs>(args, BrowserFileUploadArgsSchema);

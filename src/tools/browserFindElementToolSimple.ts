@@ -2,7 +2,7 @@
  * Browser find element tool (Simplified version)
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserFindElementArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserFindElementArgsSchema} from '@/types/index.js';
@@ -31,7 +31,7 @@ interface ElementMatch {
 export class BrowserFindElementTool extends BaseTool {
     public readonly name = 'browser_find_element';
     public readonly description = 'Find elements by natural language description using intelligent matching';
-    public readonly inputSchema = zodToJsonSchema(BrowserFindElementArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserFindElementArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserFindElementArgs>(args, BrowserFindElementArgsSchema);

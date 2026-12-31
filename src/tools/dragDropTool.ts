@@ -3,7 +3,7 @@
  * Supports both selector-based and coordinate-based drag operations
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {DragDropArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {DragDropArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {DragDropArgsSchema} from '@/types/index.js';
 export class DragDropTool extends BaseTool {
     public readonly name = 'drag_drop';
     public readonly description = 'Perform drag and drop operations between elements or coordinates';
-    public readonly inputSchema = zodToJsonSchema(DragDropArgsSchema);
+    public readonly inputSchema = toInputSchema(DragDropArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<DragDropArgs>(args, DragDropArgsSchema);

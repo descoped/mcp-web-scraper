@@ -3,7 +3,7 @@
  * Provides comprehensive dropdown and select element interaction
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserSelectOptionArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserSelectOptionArgsSchema} from '@/types/index.js';
@@ -11,7 +11,7 @@ import {BrowserSelectOptionArgsSchema} from '@/types/index.js';
 export class BrowserSelectOptionTool extends BaseTool {
     public readonly name = 'browser_select_option';
     public readonly description = 'Select options from dropdown menus and select elements';
-    public readonly inputSchema = zodToJsonSchema(BrowserSelectOptionArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserSelectOptionArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserSelectOptionArgs>(args, BrowserSelectOptionArgsSchema);

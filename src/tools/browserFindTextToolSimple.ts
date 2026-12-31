@@ -2,7 +2,7 @@
  * Browser find text tool for advanced text search (Simplified version)
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserFindTextArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserFindTextArgsSchema} from '@/types/index.js';
@@ -10,7 +10,7 @@ import {BrowserFindTextArgsSchema} from '@/types/index.js';
 export class BrowserFindTextTool extends BaseTool {
     public readonly name = 'browser_find_text';
     public readonly description = 'Find text on page using multiple search strategies';
-    public readonly inputSchema = zodToJsonSchema(BrowserFindTextArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserFindTextArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserFindTextArgs>(args, BrowserFindTextArgsSchema);

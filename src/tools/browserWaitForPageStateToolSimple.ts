@@ -2,7 +2,7 @@
  * Browser wait for page state tool (Simplified version)
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserWaitForPageStateArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserWaitForPageStateArgsSchema} from '@/types/index.js';
@@ -10,7 +10,7 @@ import {BrowserWaitForPageStateArgsSchema} from '@/types/index.js';
 export class BrowserWaitForPageStateTool extends BaseTool {
     public readonly name = 'browser_wait_for_page_state';
     public readonly description = 'Wait for specific page states with advanced condition monitoring';
-    public readonly inputSchema = zodToJsonSchema(BrowserWaitForPageStateArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserWaitForPageStateArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserWaitForPageStateArgs>(args, BrowserWaitForPageStateArgsSchema);

@@ -3,7 +3,8 @@
  * Provides comprehensive accessibility tree capture and analysis
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
+import type {Locator, Page} from 'playwright';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserSnapshotArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserSnapshotArgsSchema} from '@/types/index.js';
@@ -11,7 +12,7 @@ import {BrowserSnapshotArgsSchema} from '@/types/index.js';
 export class BrowserSnapshotTool extends BaseTool {
     public readonly name = 'browser_snapshot';
     public readonly description = 'Capture accessibility snapshots for A11y testing and element analysis';
-    public readonly inputSchema = zodToJsonSchema(BrowserSnapshotArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserSnapshotArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserSnapshotArgs>(args, BrowserSnapshotArgsSchema);
@@ -27,19 +28,21 @@ export class BrowserSnapshotTool extends BaseTool {
 
         try {
             // Get accessibility snapshot options
-            const snapshotOptions: Record<string, unknown> = {
-                interestingOnly: validatedArgs.interestingOnly
+            // The "ai" mode also returns generic elements, which the default mode leaves out
+            const snapshotOptions = {
+                mode: validatedArgs.interestingOnly ? 'default' as const : 'ai' as const
             };
 
+            let snapshotTarget: Page | Locator = session.page;
             if (validatedArgs.root) {
                 // Find the root element first
-                const rootElement = await session.page.locator(validatedArgs.root).first();
+                const rootElement = session.page.locator(validatedArgs.root).first();
                 await rootElement.waitFor({state: 'attached'});
-                snapshotOptions.root = rootElement;
+                snapshotTarget = rootElement;
             }
 
             // Capture accessibility snapshot
-            const accessibilitySnapshot = await session.page.accessibility.snapshot(snapshotOptions);
+            const accessibilitySnapshot = await snapshotTarget.ariaSnapshotJSON(snapshotOptions);
 
             // Get additional page accessibility information
             const accessibilityInfo = await this.getAccessibilityInfo(session.page);
@@ -159,8 +162,8 @@ export class BrowserSnapshotTool extends BaseTool {
         }
     }
 
-    private analyzeAccessibilitySnapshot(snapshot: unknown | null) {
-        if (!snapshot) {
+    private analyzeAccessibilitySnapshot(snapshot: unknown) {
+        if (!Array.isArray(snapshot) || snapshot.length === 0) {
             return {
                 nodeCount: 0,
                 roles: {},
@@ -202,7 +205,9 @@ export class BrowserSnapshotTool extends BaseTool {
                 analysis.hasDescriptions++;
             }
 
-            if (nodeObj.value !== undefined) {
+            // The snapshot has the value of an input as its text
+            const valueRoles = ['textbox', 'searchbox', 'combobox', 'spinbutton', 'slider'];
+            if (nodeObj.text && typeof nodeObj.role === 'string' && valueRoles.includes(nodeObj.role)) {
                 analysis.hasValues++;
             }
 
@@ -224,7 +229,7 @@ export class BrowserSnapshotTool extends BaseTool {
             }
         };
 
-        analyzeNode(snapshot);
+        snapshot.forEach(analyzeNode);
 
         // Add accessibility issues based on analysis
         if (analysis.landmarks === 0) {

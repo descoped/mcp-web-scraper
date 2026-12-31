@@ -4,7 +4,7 @@
  * Now includes real-time progress notifications
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {v4 as uuidv4} from 'uuid';
 import TurndownService from 'turndown';
 import type {Browser, BrowserContext, Page} from 'playwright';
@@ -27,7 +27,7 @@ import {ProgressStage} from '@/types/progress.js';
 export class ScrapeArticleTool extends BaseTool {
     public readonly name = 'scrape_article_content';
     public readonly description = 'Scrape news article content from a URL with intelligent cookie consent handling and enhanced Norwegian content extraction. Supports multiple output formats: text, html, and markdown.';
-    public readonly inputSchema = zodToJsonSchema(ScrapeArticleArgsSchema);
+    public readonly inputSchema = toInputSchema(ScrapeArticleArgsSchema);
 
     private readonly consentHandler = new ConsentHandler();
     private readonly hybridDetector = new HybridDetector();

@@ -69,14 +69,14 @@ export const StructuredLogEntrySchema = z.object({
     }).optional(),
 
     // Operation-specific context
-    context: z.record(z.unknown()).optional(),
+    context: z.record(z.string(), z.unknown()).optional(),
 
     // Performance metrics
     duration: z.number().optional(), // milliseconds
     memoryUsage: z.number().optional(), // bytes
 
     // Labels for filtering and aggregation
-    labels: z.record(z.string()).optional()
+    labels: z.record(z.string(), z.string()).optional()
 });
 
 export type StructuredLogEntry = z.infer<typeof StructuredLogEntrySchema>;
@@ -95,7 +95,7 @@ export const MetricEntrySchema = z.object({
     timestamp: z.string().datetime(),
 
     // Dimensional data for grouping/filtering
-    labels: z.record(z.string()).default({}),
+    labels: z.record(z.string(), z.string()).default({}),
 
     // Additional context
     operationType: z.nativeEnum(OperationType).optional(),
@@ -103,7 +103,7 @@ export const MetricEntrySchema = z.object({
 
     // Histogram-specific data
     buckets: z.array(z.number()).optional(), // for histogram metrics
-    percentiles: z.record(z.number()).optional() // p50, p95, p99, etc.
+    percentiles: z.record(z.string(), z.number()).optional() // p50, p95, p99, etc.
 });
 
 export type MetricEntry = z.infer<typeof MetricEntrySchema>;
@@ -129,7 +129,7 @@ export const PerformanceMetricsSchema = z.object({
     memoryUsageMB: z.number().default(0),
 
     // Operation-specific metrics
-    toolExecutions: z.record(z.number()).default({}),
+    toolExecutions: z.record(z.string(), z.number()).default({}),
     consentSuccessRate: z.number().min(0).max(1).default(1),
     streamingOperations: z.number().default(0),
 
@@ -146,9 +146,9 @@ export type PerformanceMetrics = z.infer<typeof PerformanceMetricsSchema>;
  */
 export const ErrorSummarySchema = z.object({
     // Error counts by type
-    errorsByType: z.record(z.number()).default({}),
-    errorsByTool: z.record(z.number()).default({}),
-    errorsByStage: z.record(z.number()).default({}),
+    errorsByType: z.record(z.string(), z.number()).default({}),
+    errorsByTool: z.record(z.string(), z.number()).default({}),
+    errorsByStage: z.record(z.string(), z.number()).default({}),
 
     // Recent errors for debugging
     recentErrors: z.array(z.object({
@@ -158,7 +158,7 @@ export const ErrorSummarySchema = z.object({
         toolName: z.string().optional(),
         operationId: z.string().optional(),
         errorCode: z.string().optional(),
-        context: z.record(z.unknown()).optional()
+        context: z.record(z.string(), z.unknown()).optional()
     })).default([]),
 
     // Error rate trends

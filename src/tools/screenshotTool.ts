@@ -3,7 +3,7 @@
  * Maintains PNG compatibility for existing test infrastructure
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import type {Browser, BrowserContext, Page} from 'playwright';
 import {BaseTool} from '@/core/toolRegistry.js';
 import {ConsentHandler} from '@/core/consentHandler.js';
@@ -17,7 +17,7 @@ import {
 export class ScreenshotTool extends BaseTool {
     public readonly name = 'get_page_screenshot';
     public readonly description = 'Take a screenshot of a webpage after handling cookie consent';
-    public readonly inputSchema = zodToJsonSchema(ScreenshotArgsSchema);
+    public readonly inputSchema = toInputSchema(ScreenshotArgsSchema);
 
     private readonly consentHandler = new ConsentHandler();
 

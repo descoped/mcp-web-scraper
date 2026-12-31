@@ -2,7 +2,7 @@
  * Browser annotate page tool (Simplified version)
  */
 
-import {zodToJsonSchema} from 'zod-to-json-schema';
+import {toInputSchema} from '@/core/inputSchema.js';
 import {BaseTool} from '@/core/toolRegistry.js';
 import type {BrowserAnnotatePageArgs, NavigationToolContext, ToolResult} from '@/types/index.js';
 import {BrowserAnnotatePageArgsSchema} from '@/types/index.js';
@@ -30,7 +30,7 @@ interface ProcessedAnnotation {
 export class BrowserAnnotatePageTool extends BaseTool {
     public readonly name = 'browser_annotate_page';
     public readonly description = 'Add visual annotations to page screenshots for documentation and collaboration';
-    public readonly inputSchema = zodToJsonSchema(BrowserAnnotatePageArgsSchema);
+    public readonly inputSchema = toInputSchema(BrowserAnnotatePageArgsSchema);
 
     async execute(args: Record<string, unknown>, context: NavigationToolContext): Promise<ToolResult> {
         const validatedArgs = this.validateArgs<BrowserAnnotatePageArgs>(args, BrowserAnnotatePageArgsSchema);
